@@ -1,0 +1,16 @@
+{
+  "name": "fin-ai-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "react-icons": "^5.7.0",
+    "react-router": "^8.5.2",
+    "recharts": "^3.11.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
