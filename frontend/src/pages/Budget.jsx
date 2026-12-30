@@ -10,9 +10,18 @@ const CATEGORIES = [
 ]
 
 const STATUS_STYLES = {
-  Safe: { text: 'text-green-500', bar: 'bg-green-500' },
-  Warning: { text: 'text-yellow-600', bar: 'bg-yellow-500' },
-  Exceeded: { text: 'text-red-500', bar: 'bg-red-500' },
+  Safe: {
+    text: 'text-emerald-600 dark:text-emerald-400',
+    bar: 'bg-emerald-500 dark:bg-emerald-400',
+  },
+  Warning: {
+    text: 'text-amber-600 dark:text-amber-400',
+    bar: 'bg-amber-500 dark:bg-amber-400',
+  },
+  Exceeded: {
+    text: 'text-rose-600 dark:text-rose-400',
+    bar: 'bg-rose-500 dark:bg-rose-400',
+  },
 }
 
 const INCOME_BUDGET_RATIO = 0.8
@@ -32,8 +41,8 @@ const getProgress = (spent, budget) => {
 
 function SummaryCard({ label, value, valueClass, formatINR }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-5 transition hover:border-gray-200 hover:shadow-sm">
-      <p className="text-sm text-gray-500">{label}</p>
+    <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 transition hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm">
+      <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
       <p className={`mt-3 text-2xl font-bold ${valueClass}`}>
         {formatINR(value)}
       </p>
@@ -46,24 +55,24 @@ function CategoryRow({ name, spent, budget, formatINR }) {
   const styles = STATUS_STYLES[status]
 
   return (
-    <div className="rounded-xl border border-gray-50 p-5 transition hover:border-gray-200 hover:shadow-sm">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 p-5 transition hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-gray-900">{name}</h3>
-          <p className="mt-1 text-sm text-gray-500">
+          <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{name}</h3>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {formatINR(spent)} spent out of {formatINR(budget)}
           </p>
         </div>
 
         <div className="flex items-center gap-4 text-sm">
-          <span className="text-gray-500">
+          <span className="text-slate-500 dark:text-slate-400">
             Remaining: {formatINR(budget - spent)}
           </span>
           <span className={`font-medium ${styles.text}`}>{status}</span>
         </div>
       </div>
 
-      <div className="mt-4 w-full h-2.5 rounded-full bg-gray-100 overflow-hidden">
+      <div className="mt-4 w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
         <div
           className={`h-full rounded-full ${styles.bar}`}
           style={{ width: `${getProgress(spent, budget)}%` }}
@@ -157,25 +166,29 @@ function Budgets({
           <SummaryCard
             label="Total Monthly Budget"
             value={monthlyBudget}
-            valueClass="text-gray-900"
+            valueClass="text-slate-900 dark:text-slate-100"
             formatINR={formatINR}
           />
           <SummaryCard
             label="Total Used"
             value={totalUsed}
-            valueClass="text-red-500"
+            valueClass="text-rose-600 dark:text-rose-400"
             formatINR={formatINR}
           />
           <SummaryCard
             label="Remaining Budget"
             value={remaining}
-            valueClass={remaining < 0 ? 'text-red-500' : 'text-green-500'}
+            valueClass={
+              remaining < 0
+                ? 'text-rose-600 dark:text-rose-400'
+                : 'text-emerald-600 dark:text-emerald-400'
+            }
             formatINR={formatINR}
           />
         </div>
 
-        <div className="bg-white rounded-2xl border border-gray-100 p-5 sm:p-6">
-          <h2 className="mb-6 text-lg font-semibold text-gray-900">
+        <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+          <h2 className="mb-6 text-lg font-semibold text-slate-900 dark:text-slate-100">
             Category Budget Planner
           </h2>
 

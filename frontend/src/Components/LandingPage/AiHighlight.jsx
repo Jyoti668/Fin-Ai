@@ -50,16 +50,16 @@ function AiHighlight() {
           {/* Left Column */}
           <div>
             {/* Robot Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ede9fe] text-[#5b3df5] text-xs font-semibold uppercase tracking-wider mb-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-[#5b3df5] dark:text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-6">
               <FaRobot className="text-sm" />
               <span>AI Financial Engine</span>
             </div>
 
             {/* Heading & Subtitle */}
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-[1.2] mb-5">
+            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-slate-100 leading-[1.2] mb-5">
               Not Just An Expense Tracker — A Real AI Financial Assistant
             </h2>
-            <p className="text-gray-600 text-base leading-7 mb-8">
+            <p className="text-slate-600 dark:text-slate-300 text-base leading-7 mb-8">
               FinWise AI continuously analyzes your financial behavior and gives
               practical money management suggestions instead of generic charts
               alone.
@@ -70,12 +70,12 @@ function AiHighlight() {
               {highlights.map((text, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-3.5 bg-white/90 backdrop-blur-sm border border-gray-100 rounded-xl px-4 py-3 shadow-xs"
+                  className="flex items-center gap-3.5 bg-white/95 dark:bg-[#111827] backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 shadow-xs"
                 >
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#f4f1ff] text-[#5b3df5] flex items-center justify-center text-xs">
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-[#5b3df5] dark:text-indigo-400 flex items-center justify-center text-xs">
                     <FaCheck />
                   </span>
-                  <p className="text-gray-700 text-sm font-medium">{text}</p>
+                  <p className="text-slate-600 dark:text-slate-300 text-sm font-medium">{text}</p>
                 </div>
               ))}
             </div>
@@ -83,7 +83,7 @@ function AiHighlight() {
             {/* Primary Action Button */}
             <Link
               to="/register"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#5b3df5] text-white rounded-xl text-sm font-semibold hover:bg-[#4c31db] transition-colors duration-200 shadow-sm cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#5b3df5] text-white rounded-xl text-sm font-semibold hover:bg-[#4c30d9] active:bg-[#4329c4] transition-colors duration-200 shadow-sm cursor-pointer"
             >
               Experience AI Finance Planning →
             </Link>
@@ -95,16 +95,16 @@ function AiHighlight() {
               return (
                 <div
                   key={index}
-                  className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col justify-between"
+                  className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-200 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-11 h-11 rounded-xl bg-[#f4f1ff] text-[#5b3df5] flex items-center justify-center text-lg mb-4">
+                    <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-[#5b3df5] dark:text-indigo-400 flex items-center justify-center text-lg mb-4">
                       <Icon />
                     </div>
-                    <h3 className="font-bold text-gray-900 text-base mb-2">
+                    <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base mb-2">
                       {card.title}
                     </h3>
-                    <p className="text-gray-500 text-sm leading-6">
+                    <p className="text-slate-500 dark:text-slate-400 text-sm leading-6">
                       {card.description}
                     </p>
                   </div>

@@ -14,10 +14,10 @@ function Stats() {
         {statsData.map((item) => (
           <div
             key={item.label}
-            className='bg-white rounded-2xl border border-gray-100 p-6 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition'
+            className='bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-6 text-center shadow-sm hover:shadow-md hover:-translate-y-1 transition'
           >
-            <h3 className='text-3xl font-bold text-[#5b3df5]'>{item.value}</h3>
-            <p className='text-gray-500 text-sm mt-1'>{item.label}</p>
+            <h3 className='text-3xl font-bold text-[#5b3df5] dark:text-indigo-400'>{item.value}</h3>
+            <p className='text-slate-500 dark:text-slate-400 text-sm mt-1'>{item.label}</p>
           </div>
         ))}
       </div>

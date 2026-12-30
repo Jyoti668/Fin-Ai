@@ -60,8 +60,8 @@ function AiChat() {
     <DashboardLayout title={"AI Chat Advisor"}>
       <div className='grid grid-cols-1 lg:grid-cols-12 gap-5 w-full'>
         {/* Quick Financial Questions */}
-        <div className='lg:col-span-4 bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 h-fit'>
-          <h3 className='text-lg sm:text-xl font-semibold text-gray-900 mb-4'>
+        <div className='lg:col-span-4 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 h-fit'>
+          <h3 className='text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4'>
             Quick Financial Questions
           </h3>
           <div className='space-y-3'>
@@ -70,7 +70,7 @@ function AiChat() {
                 key={question}
                 type='button'
                 onClick={() => sendMessage(question)}
-                className='w-full text-left px-4 py-3.5 rounded-xl border border-[#ece9ff] bg-[#f8f7ff] text-sm text-gray-700 leading-6 hover:bg-[#f1eeff] hover:border-[#ddd8ff] transition cursor-pointer'
+                className='w-full text-left px-4 py-3.5 rounded-xl border border-indigo-100 dark:border-slate-700 bg-indigo-50/70 dark:bg-slate-800/70 text-sm text-slate-600 dark:text-slate-200 leading-6 hover:bg-indigo-100/70 dark:hover:bg-slate-800 hover:border-indigo-200 dark:hover:border-slate-600 transition cursor-pointer'
               >
                 {question}
               </button>
@@ -79,7 +79,7 @@ function AiChat() {
         </div>
 
         {/* Chat Conversation */}
-        <div className='lg:col-span-8 bg-white rounded-2xl border border-gray-100 flex flex-col h-[70vh] min-h-[480px] overflow-hidden'>
+        <div className='lg:col-span-8 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col h-[70vh] min-h-[480px] overflow-hidden'>
           <div className='flex-1 overflow-y-auto p-5 sm:p-6 space-y-4'>
             {messages.map((message) => (
               <div
@@ -90,7 +90,7 @@ function AiChat() {
                   className={`max-w-[85%] sm:max-w-[75%] px-4 py-3 rounded-2xl text-sm leading-6 sm:leading-7 ${
                     message.role === 'user'
                       ? 'bg-[#5b3df5] text-white rounded-br-md'
-                      : 'bg-gray-100 text-gray-700 rounded-bl-md'
+                      : 'bg-slate-100 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 rounded-bl-md'
                   }`}
                 >
                   {message.text}
@@ -102,18 +102,18 @@ function AiChat() {
 
           <form
             onSubmit={handleSubmit}
-            className='border-t border-gray-100 p-4 flex items-center gap-3'
+            className='border-t border-slate-200 dark:border-slate-800 p-4 flex items-center gap-3'
           >
             <input
               type='text'
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder='Ask your financial question...'
-              className='flex-1 min-w-0 px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-700 placeholder:text-gray-400 outline-none focus:border-[#5b3df5] transition'
+              className='flex-1 min-w-0 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#5b3df5] transition'
             />
             <button
               type='submit'
-              className='px-5 sm:px-6 py-3 bg-[#5b3df5] text-white rounded-xl text-sm font-medium hover:bg-[#4c31db] transition cursor-pointer shrink-0'
+              className='px-5 sm:px-6 py-3 bg-[#5b3df5] text-white rounded-xl text-sm font-medium hover:bg-[#4c30d9] active:bg-[#4329c4] transition cursor-pointer shrink-0'
             >
               Send
             </button>

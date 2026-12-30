@@ -39,15 +39,15 @@ function EndSettings() {
   }
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-sm text-gray-700 placeholder:text-gray-400 outline-none focus:border-[#5b3df5] transition';
-  const labelClass = 'block text-sm font-medium text-gray-700 mb-2';
+    'w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 outline-none focus:border-[#5b3df5] transition'
+  const labelClass = 'block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2'
 
   return (
     <DashboardLayout title={"Settings"}>
       <form onSubmit={handleSubmit} className='w-full space-y-5'>
         {/* Profile Information */}
-        <div className='bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 lg:p-7'>
-          <h3 className='text-lg sm:text-xl font-semibold text-gray-900 mb-5'>
+        <div className='bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 lg:p-7'>
+          <h3 className='text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100 mb-5'>
             Profile Information
           </h3>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
@@ -102,8 +102,8 @@ function EndSettings() {
         </div>
 
         {/* Security */}
-        <div className='bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 lg:p-7'>
-          <h3 className='text-lg sm:text-xl font-semibold text-gray-900 mb-5'>
+        <div className='bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 lg:p-7'>
+          <h3 className='text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100 mb-5'>
             Security
           </h3>
           <div className='grid grid-cols-1 md:grid-cols-2 gap-5'>
@@ -135,7 +135,7 @@ function EndSettings() {
           <div className='mt-6 flex flex-col sm:flex-row sm:items-center gap-4'>
             <button
               type='submit'
-              className='px-5 sm:px-6 py-3 bg-[#5b3df5] text-white rounded-lg text-sm font-medium hover:bg-[#4c31db] transition cursor-pointer self-start'
+              className='px-5 sm:px-6 py-3 bg-[#5b3df5] text-white rounded-lg text-sm font-medium hover:bg-[#4c30d9] active:bg-[#4329c4] transition cursor-pointer self-start'
             >
               Save Settings
             </button>
@@ -143,7 +143,9 @@ function EndSettings() {
             {status.message && (
               <p
                 className={`text-sm ${
-                  status.type === 'error' ? 'text-rose-600' : 'text-emerald-600'
+                  status.type === 'error'
+                    ? 'text-rose-600 dark:text-rose-400'
+                    : 'text-emerald-600 dark:text-emerald-400'
                 }`}
               >
                 {status.message}

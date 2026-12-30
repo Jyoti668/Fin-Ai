@@ -67,40 +67,42 @@ function RecentTransaction() {
   }, [incomeTransactions, expenseTransactions, toAmount, resolveCategory])
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm transition hover:border-gray-200 hover:shadow-sm">
+    <div className="bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm transition hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm">
       {/* Header Row */}
       <div className="flex items-center justify-between mb-5">
-        <h3 className="text-base font-bold text-gray-900">
+        <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
           Recent Transactions
         </h3>
         <Link
           to="/expenses"
-          className="text-xs font-semibold text-[#5b3df5] hover:underline"
+          className="text-xs font-semibold text-[#5b3df5] dark:text-indigo-400 hover:underline"
         >
           View All
         </Link>
       </div>
 
       {/* Transaction List */}
-      <div className="divide-y divide-gray-100">
+      <div className="divide-y divide-slate-200 dark:divide-slate-800">
         {transactions.map((tx) => (
           <div key={tx.id} className="py-3 flex items-center justify-between">
             {/* Title & Category */}
             <div>
-              <p className="text-sm font-semibold text-gray-900">{tx.title}</p>
-              <p className="text-xs text-gray-400 mt-0.5">{tx.category}</p>
+              <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">{tx.title}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tx.category}</p>
             </div>
 
             {/* Signed Amount & Date */}
             <div className="text-right">
               <p
                 className={`text-sm font-semibold ${
-                  tx.isIncome ? 'text-emerald-600' : 'text-rose-500'
+                  tx.isIncome
+                    ? 'text-emerald-600 dark:text-emerald-400'
+                    : 'text-rose-600 dark:text-rose-400'
                 }`}
               >
                 {tx.isIncome ? `+ ${formatINR(tx.amount)}` : `- ${formatINR(tx.amount)}`}
               </p>
-              <p className="text-xs text-gray-400 mt-0.5">{tx.date}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{tx.date}</p>
             </div>
           </div>
         ))}

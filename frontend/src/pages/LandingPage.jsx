@@ -7,6 +7,7 @@ import HowItWorks from '../Components/LandingPage/HowItWorks'
 import AiHighlight from '../Components/LandingPage/AiHighlight'
 import Testimonial from '../Components/LandingPage/Testimonial'
 import FinalCta from '../Components/LandingPage/FinalCta'
+import Footer from '../Components/LandingPage/Footer'
 
 function LandingPage() {
   return (
@@ -19,6 +20,7 @@ function LandingPage() {
       <AiHighlight/>
       <Testimonial/>
       <FinalCta/>
+      <Footer/>
     </>
   )
 }

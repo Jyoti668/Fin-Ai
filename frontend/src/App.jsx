@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { ThemeProvider } from './context/ThemeContext'
 import { FinanceProvider } from './context/FinanceContext'
 import LandingPage from './pages/LandingPage'
 import Login from './pages/Login'
@@ -15,28 +16,30 @@ import EndSettings from './pages/EndSettings'
 
 function App() {
   return (
-    <FinanceProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Registration />} />
-          <Route path="/registration" element={<Navigate to="/register" replace />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/income" element={<Income />} />
-          <Route path="/expenses" element={<Expense />} />
-          <Route path="/expense" element={<Navigate to="/expenses" replace />} />
-          <Route path="/categories" element={<Category />} />
-          <Route path="/budgets" element={<Budget />} />
-          <Route path="/reports" element={<Reports />} />
-          <Route path="/ai-advisor" element={<AiAdvisor />} />
-          <Route path="/ai-chat" element={<AiChat />} />
-          <Route path="/settings" element={<EndSettings />} />
-          <Route path="/end-settings" element={<Navigate to="/settings" replace />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </FinanceProvider>
+    <ThemeProvider>
+      <FinanceProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Registration />} />
+            <Route path="/registration" element={<Navigate to="/register" replace />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/income" element={<Income />} />
+            <Route path="/expenses" element={<Expense />} />
+            <Route path="/expense" element={<Navigate to="/expenses" replace />} />
+            <Route path="/categories" element={<Category />} />
+            <Route path="/budgets" element={<Budget />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/ai-advisor" element={<AiAdvisor />} />
+            <Route path="/ai-chat" element={<AiChat />} />
+            <Route path="/settings" element={<EndSettings />} />
+            <Route path="/end-settings" element={<Navigate to="/settings" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </FinanceProvider>
+    </ThemeProvider>
   )
 }
 

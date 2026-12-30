@@ -1,8 +1,10 @@
 import DashboardLayout from '../Components/layout/DashboardLayout'
 import { useFinance } from '../context/FinanceContext'
 
-const CARD_CLASS = 'bg-white rounded-2xl border border-gray-100 p-5 sm:p-6'
-const HOVER_CLASS = 'transition hover:border-gray-200 hover:shadow-sm'
+const CARD_CLASS =
+  'bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6'
+const HOVER_CLASS =
+  'transition hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm'
 
 const downloadTextFile = (fileName, content) => {
   const blob = new Blob([`\uFEFF${content}`], {
@@ -21,8 +23,8 @@ const downloadTextFile = (fileName, content) => {
 
 function SummaryItem({ label, value, valueClass }) {
   return (
-    <div className={`rounded-xl border border-gray-50 p-5 sm:p-6 ${HOVER_CLASS}`}>
-      <p className="text-sm text-gray-500">{label}</p>
+    <div className={`rounded-xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 ${HOVER_CLASS}`}>
+      <p className="text-sm text-slate-500 dark:text-slate-400">{label}</p>
       <p className={`mt-3 text-2xl font-bold break-words ${valueClass}`}>
         {value}
       </p>
@@ -32,9 +34,9 @@ function SummaryItem({ label, value, valueClass }) {
 
 function Observation({ title, description }) {
   return (
-    <div className={`rounded-xl border border-gray-50 p-5 sm:p-6 ${HOVER_CLASS}`}>
-      <h3 className="text-base font-semibold text-gray-900">{title}</h3>
-      <p className="mt-2 text-sm text-gray-500">{description}</p>
+    <div className={`rounded-xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 ${HOVER_CLASS}`}>
+      <h3 className="text-base font-semibold text-slate-900 dark:text-slate-100">{title}</h3>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{description}</p>
     </div>
   )
 }
@@ -139,22 +141,22 @@ function Reports({
     {
       label: 'Total Income',
       value: formatINR(income),
-      valueClass: 'text-green-500',
+      valueClass: 'text-emerald-600 dark:text-emerald-400',
     },
     {
       label: 'Total Expenses',
       value: formatINR(expense),
-      valueClass: 'text-red-500',
+      valueClass: 'text-rose-600 dark:text-rose-400',
     },
     {
       label: 'Net Savings',
       value: formatINR(netSavings),
-      valueClass: 'text-blue-600',
+      valueClass: 'text-indigo-600 dark:text-indigo-400',
     },
     {
       label: 'Savings Percentage',
       value: savingsRate,
-      valueClass: 'text-[#5b3df5]',
+      valueClass: 'text-[#5b3df5] dark:text-indigo-400',
     },
   ]
 
@@ -181,7 +183,7 @@ function Reports({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
         <div className="min-w-0 lg:col-span-8 space-y-6">
           <section className={CARD_CLASS}>
-            <h2 className="mb-6 text-lg font-semibold text-gray-900">
+            <h2 className="mb-6 text-lg font-semibold text-slate-900 dark:text-slate-100">
               Monthly Financial Summary
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -192,7 +194,7 @@ function Reports({
           </section>
 
           <section className={CARD_CLASS}>
-            <h2 className="mb-6 text-lg font-semibold text-gray-900">
+            <h2 className="mb-6 text-lg font-semibold text-slate-900 dark:text-slate-100">
               Monthly Observations
             </h2>
             <div className="space-y-4">
@@ -214,7 +216,7 @@ function Reports({
 
         <div className="min-w-0 lg:col-span-4">
           <section className={`h-full ${CARD_CLASS}`}>
-            <h2 className="mb-6 text-lg font-semibold text-gray-900">
+            <h2 className="mb-6 text-lg font-semibold text-slate-900 dark:text-slate-100">
               Report Highlights
             </h2>
 
@@ -222,7 +224,7 @@ function Reports({
               {highlights.map((highlight) => (
                 <li
                   key={highlight}
-                  className={`rounded-xl border border-gray-100 bg-gray-50 p-4 sm:p-5 text-sm text-gray-700 ${HOVER_CLASS}`}
+                  className={`rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800/70 p-4 sm:p-5 text-sm text-slate-600 dark:text-slate-300 ${HOVER_CLASS}`}
                 >
                   {highlight}
                 </li>
@@ -232,7 +234,7 @@ function Reports({
             <button
               type="button"
               onClick={handleDownload}
-              className="mt-6 w-full py-3 bg-[#5b3df5] hover:bg-[#4a2ee0] hover:shadow-sm text-white font-semibold rounded-xl transition cursor-pointer"
+              className="mt-6 w-full py-3 bg-[#5b3df5] hover:bg-[#4c30d9] active:bg-[#4329c4] hover:shadow-sm text-white font-semibold rounded-xl transition cursor-pointer"
             >
               Download Full Report
             </button>

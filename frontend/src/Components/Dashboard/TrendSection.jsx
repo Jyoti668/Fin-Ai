@@ -1,6 +1,7 @@
 // In Dashboard.jsx, render <TrendSection /> directly below the top cards grid, outside any column wrapper, so it spans the full width.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFinance } from '../../context/FinanceContext'
+import { useTheme } from '../../context/ThemeContext'
 
 const INCOME_COLOR = '#4ca154'
 const EXPENSE_COLOR = '#6a5ae0'
@@ -138,7 +139,7 @@ function LegendItem({ label, color }) {
   )
 }
 
-function TrendChart({ month, income, expense }) {
+function TrendChart({ month, income, expense, incomeColor, expenseColor }) {
   const containerRef = useRef(null)
   const [width, setWidth] = useState(0)
   const [activeIndex, setActiveIndex] = useState(null)
@@ -164,8 +165,8 @@ function TrendChart({ month, income, expense }) {
     values.map((value, index) => ({ x: getX(index), y: getY(value) }))
 
   const lines = [
-    { name: 'Expense', values: expense, color: EXPENSE_COLOR },
-    { name: 'Income', values: income, color: INCOME_COLOR },
+    { name: 'Expense', values: expense, color: expenseColor },
+    { name: 'Income', values: income, color: incomeColor },
   ]
 
   const active =
@@ -220,7 +221,7 @@ function TrendChart({ month, income, expense }) {
                 x={PADDING.left - 12}
                 y={getY(value) + 4}
                 textAnchor="end"
-                className="fill-gray-500 text-xs"
+                className="fill-slate-500 dark:fill-slate-400 text-xs"
               >
                 {formatNumber(value)}
               </text>
@@ -234,7 +235,7 @@ function TrendChart({ month, income, expense }) {
                 x={getX(index)}
                 y={CHART_HEIGHT - 8}
                 textAnchor="middle"
-                className="fill-gray-500 text-xs"
+                className="fill-slate-500 dark:fill-slate-400 text-xs"
               >
                 {index + 1}
               </text>
@@ -247,7 +248,7 @@ function TrendChart({ month, income, expense }) {
               x2={activeX}
               y1={PADDING.top}
               y2={PADDING.top + PLOT_HEIGHT}
-              className="stroke-gray-300"
+              className="stroke-slate-200 dark:stroke-slate-700"
               strokeWidth="1"
             />
           )}
@@ -280,10 +281,10 @@ function TrendChart({ month, income, expense }) {
 
       {active !== null && (
         <div
-          className="pointer-events-none absolute top-4 rounded-xl border border-gray-100 bg-white p-3 text-sm shadow-md"
+          className="pointer-events-none absolute top-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111827] p-3 text-sm shadow-md"
           style={{ left: tooltipLeft, width: TOOLTIP_WIDTH }}
         >
-          <p className="font-medium text-gray-900">
+          <p className="font-medium text-slate-900 dark:text-slate-100">
             {active + 1} {month.toLocaleString('en-IN', { month: 'short' })}
           </p>
           {lines.map(({ name, values, color }) => (
@@ -304,6 +305,11 @@ function TrendSection({
   totalExpense: propTotalExpense,
 }) {
   const finance = useFinance()
+  const { theme } = useTheme()
+  const isDark = theme === 'dark'
+  const incomeColor = isDark ? '#3eb5a8' : '#2aa89b'
+  const expenseColor = isDark ? '#8e74f4' : '#7c5cf6'
+
   const incomes =
     Array.isArray(propIncomes) && propIncomes.length > 0
       ? propIncomes.filter(Boolean)
@@ -330,40 +336,40 @@ function TrendSection({
   })
 
   return (
-    <section className="w-full min-w-0 bg-white rounded-2xl border border-gray-100 p-5 sm:p-6 shadow-sm transition hover:border-gray-200 hover:shadow-sm">
+    <section className="w-full min-w-0 bg-white dark:bg-[#111827] rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm transition hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-gray-900">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
           30 Days Income vs Expense Trend
         </h2>
-        <span className="text-sm text-gray-500">{monthLabel}</span>
+        <span className="text-sm text-slate-500 dark:text-slate-400">{monthLabel}</span>
       </div>
 
       <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="rounded-xl bg-green-50 p-4">
-          <p className="text-sm text-gray-500">Total Income</p>
+        <div className="rounded-xl bg-emerald-50 dark:bg-emerald-500/10 p-4">
+          <p className="text-sm text-slate-500 dark:text-slate-400">Total Income</p>
           <p
             className="mt-1 text-xl font-bold break-words"
-            style={{ color: INCOME_COLOR }}
+            style={{ color: incomeColor }}
           >
             {formatINR(incomeTotal)}
           </p>
         </div>
-        <div className="rounded-xl bg-[#f3f0ff] p-4">
-          <p className="text-sm text-gray-500">Total Expense</p>
+        <div className="rounded-xl bg-indigo-50 dark:bg-indigo-500/10 p-4">
+          <p className="text-sm text-slate-500 dark:text-slate-400">Total Expense</p>
           <p
             className="mt-1 text-xl font-bold break-words"
-            style={{ color: EXPENSE_COLOR }}
+            style={{ color: expenseColor }}
           >
             {formatINR(expenseTotal)}
           </p>
         </div>
       </div>
 
-      <TrendChart {...series} />
+      <TrendChart {...series} incomeColor={incomeColor} expenseColor={expenseColor} />
 
       <div className="mt-3 flex justify-center gap-4">
-        <LegendItem label="Expense" color={EXPENSE_COLOR} />
-        <LegendItem label="Income" color={INCOME_COLOR} />
+        <LegendItem label="Expense" color={expenseColor} />
+        <LegendItem label="Income" color={incomeColor} />
       </div>
     </section>
   )
